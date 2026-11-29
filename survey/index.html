@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Survei Kepuasan Pasien · White Jasmine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1c2422; --muted:#7a8481; --line:#ececea; --soft:#f6f7f6;
+  --brand:#2f5f55; --star:#e4e2dd; --star-on:#d9a441; --err:#b4432f;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+.wrap{max-width:440px;margin:0 auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+header{text-align:center;margin-bottom:18px}
+.mark{width:28px;height:28px;margin:0 auto 8px;color:var(--brand)}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.3px;line-height:1.1}
+.tag{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.intro{font-size:13px;color:var(--muted);text-align:center;margin:0 0 14px;line-height:1.5}
+.qs{border-top:1px solid var(--line)}
+.q{padding:13px 0 12px;border-bottom:1px solid var(--line)}
+.q.missing .qt{color:var(--err)}
+.qt{font-size:13.5px;font-weight:500;line-height:1.35;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.val{font-size:11.5px;font-weight:500;color:var(--brand);white-space:nowrap;min-width:72px;text-align:right}
+.val:empty::before{content:"";}
+.stars{display:flex;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.star{border:0;background:none;padding:2px;cursor:pointer;width:38px;height:38px;border-radius:8px;display:grid;place-items:center}
+.star svg{width:30px;height:30px;fill:var(--star);transition:fill .12s,transform .12s}
+.star.on svg{fill:var(--star-on)}
+.star.pop svg{transform:scale(1.15)}
+.star:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.c{margin-top:16px}
+.c label{display:block;font-size:13.5px;font-weight:500;margin-bottom:8px}
+.c label span{font-weight:400;color:var(--muted)}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);resize:vertical;line-height:1.45}
+textarea::placeholder{color:#a6aeab}
+textarea:focus{outline:none;border-color:var(--brand);background:#fff}
+.count{text-align:right;font-size:11px;color:var(--muted);margin-top:4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button.go{width:100%;height:48px;margin-top:16px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-size:14.5px;font-weight:600;letter-spacing:.2px;cursor:pointer;transition:opacity .2s}
+button.go[disabled]{opacity:.35;cursor:not-allowed}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;min-height:16px}
+.hint.err{color:var(--err)}
+.privacy{font-size:11px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.5}
+.thanks{display:none;text-align:center;padding:64px 8px}
+.thanks .ok{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--brand);display:grid;place-items:center;margin:0 auto 16px}
+.thanks .ok svg{width:26px;height:26px;stroke:var(--brand)}
+.thanks h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;margin:0 0 6px}
+.thanks p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
+body.sent form,body.sent .intro{display:none}
+body.sent .thanks{display:block}
+@media (max-width:350px){.star{width:34px;height:34px}.star svg{width:26px;height:26px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c1.6 2 1.6 4.2 0 6.2-1.6-2-1.6-4.2 0-6.2z"/><path d="M12 9.7c2.4-1.3 4.6-.9 6.1.7-2.2 1.5-4.4 1.5-6.1-.7z"/><path d="M12 9.7c-2.4-1.3-4.6-.9-6.1.7 2.2 1.5 4.4 1.5 6.1-.7z"/><path d="M12 9.7V20.5"/></svg>
+    <div class="name">White Jasmine</div>
+    <div class="tag">Survei kepuasan pasien</div>
+  </header>
+
+  <p class="intro">Mohon beri penilaian untuk kunjungan Anda hari ini.</p>
+
+  <form id="f" novalidate>
+    <div class="qs">
+      <section class="q" data-key="dokter">
+        <p class="qt" id="t1"><span>Seberapa puas Anda dengan dokter?</span><span class="val" aria-live="polite"></span></p>
+        <div class="stars" role="radiogroup" aria-labelledby="t1"></div>
+      </section>
+      <section class="q" data-key="pelayanan">
+        <p class="qt" id="t2"><span>Seberapa puas Anda dengan treatment/tindakan medis kami?</span><span class="val" aria-live="polite"></span></p>
+        <div class="stars" role="radiogroup" aria-labelledby="t2"></div>
+      </section>
+      <section class="q" data-key="fasilitas">
+        <p class="qt" id="t3"><span>Registrasi, booking &amp; fasilitas klinik</span><span class="val" aria-live="polite"></span></p>
+        <div class="stars" role="radiogroup" aria-labelledby="t3"></div>
+      </section>
+    </div>
+
+    <div class="c">
+      <label for="c">Komentar <span>(opsional)</span></label>
+      <textarea id="c" maxlength="1000" rows="3" placeholder="Saran atau hal yang Anda sukai…"></textarea>
+      <div class="count"><span id="n">0</span>/1000</div>
+      <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+
+    <button class="go" id="go" type="submit" disabled>Kirim penilaian</button>
+    <div class="hint" id="hint"></div>
+    <p class="privacy">Anonim. Kami tidak meminta nama atau nomor telepon Anda.</p>
+  </form>
+
+  <div class="thanks" role="status">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Terima kasih</h2>
+    <p>Penilaian Anda sudah kami terima.<br>Semoga lekas sehat.</p>
+  </div>
+</div>
+
+<script>window.__SRC__ = "<?= src ?>";</script>
+<script>
+(function(){
+  var LABELS = ["", "Sangat tidak puas", "Tidak puas", "Cukup", "Puas", "Sangat puas"];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+  var answers = { dokter:0, pelayanan:0, fasilitas:0 };
+  var keys = ["dokter","pelayanan","fasilitas"];
+  var go = document.getElementById("go"), hint = document.getElementById("hint");
+
+  document.querySelectorAll(".q[data-key]").forEach(function(q){
+    var key = q.dataset.key;
+    var box = q.querySelector(".stars"), val = q.querySelector(".val"), btns = [];
+    for (var i=1;i<=5;i++){
+      var b = document.createElement("button");
+      b.type="button"; b.className="star"; b.innerHTML=STAR; b.dataset.v=i;
+      b.setAttribute("role","radio"); b.setAttribute("aria-label", i+" bintang, "+LABELS[i]); b.setAttribute("aria-checked","false");
+      b.tabIndex = i===1 ? 0 : -1;
+      box.appendChild(b); btns.push(b);
+    }
+    function set(v, pop){
+      if (v === answers[key] && !pop) return;
+      answers[key]=v;
+      btns.forEach(function(b,ix){
+        b.classList.toggle("on", ix < v);
+        b.setAttribute("aria-checked", ix===v-1 ? "true":"false"); b.tabIndex = ix===v-1 ? 0 : -1;
+        if (pop && ix===v-1){ b.classList.add("pop"); setTimeout(function(){b.classList.remove("pop")},150); }
+      });
+      val.textContent = v ? LABELS[v] : "";
+      q.classList.remove("missing");
+      if (navigator.vibrate) { try{ navigator.vibrate(6) }catch(e){} }
+      update();
+    }
+    function fromX(x){
+      var r = btns[0].getBoundingClientRect(), last = btns[4].getBoundingClientRect();
+      var f = (x - r.left) / (last.right - r.left);
+      return Math.max(1, Math.min(5, Math.ceil(f*5)));
+    }
+    var dragging=false;
+    box.addEventListener("pointerdown", function(e){ dragging=true; box.setPointerCapture && box.setPointerCapture(e.pointerId); set(fromX(e.clientX), true); e.preventDefault(); });
+    box.addEventListener("pointermove", function(e){ if(dragging) set(fromX(e.clientX), false); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){ box.addEventListener(t, function(){ dragging=false; }); });
+    box.addEventListener("keydown", function(e){
+      var v = answers[key] || 0;
+      if (e.key==="ArrowRight"||e.key==="ArrowUp"){ set(Math.min(5,v+1),true); e.preventDefault(); }
+      else if (e.key==="ArrowLeft"||e.key==="ArrowDown"){ set(Math.max(1,v-1),true); e.preventDefault(); }
+      else if (/^[1-5]$/.test(e.key)){ set(+e.key,true); }
+      else if (e.key===" "||e.key==="Enter"){ var t=e.target.closest(".star"); if(t){ set(+t.dataset.v,true); e.preventDefault(); } }
+      var cur = btns[(answers[key]||1)-1]; if (cur && box.contains(document.activeElement)) cur.focus();
+    });
+  });
+
+  var c = document.getElementById("c"), n = document.getElementById("n");
+  c.addEventListener("input", function(){ n.textContent = c.value.length; });
+
+  function update(){
+    var left = keys.filter(function(k){return !answers[k]}).length;
+    go.disabled = left > 0;
+    hint.className = "hint";
+    hint.textContent = left ? "Beri bintang pada " + left + " pertanyaan lagi" : "";
+  }
+
+  var sending = false;
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending) return;
+    var missing = keys.filter(function(k){return !answers[k]});
+    if (missing.length){
+      missing.forEach(function(k){ document.querySelector('.q[data-key="'+k+'"]').classList.add("missing"); });
+      return;
+    }
+    sending = true; go.disabled = true; go.textContent = "Mengirim…";
+    var payload = { dokter:answers.dokter, pelayanan:answers.pelayanan, fasilitas:answers.fasilitas,
+                    komentar:c.value.trim().slice(0,1000), hp:document.getElementById("hp").value,
+                    src:String(window.__SRC__||"").slice(0,20) };
+    function ok(){ document.body.classList.add("sent"); window.scrollTo(0,0); }
+    function fail(){
+      sending=false; go.disabled=false; go.textContent="Kirim penilaian";
+      hint.className="hint err"; hint.textContent="Gagal mengirim. Periksa koneksi lalu coba lagi.";
+    }
+    if (window.google && google.script && google.script.run){
+      google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitSurvey(payload);
+    } else {
+      setTimeout(ok, 300); // preview outside Apps Script: nothing is saved
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>
