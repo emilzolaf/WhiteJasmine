@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="id">
 <head>
-<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
 <title>Survei Kepuasan Pasien · White Jasmine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -103,7 +104,8 @@ body.sent .thanks{display:block}
   </div>
 </div>
 
-<script>window.__SRC__ = "<?= src ?>";</script>
+<script>window.__SRC__ = (new URLSearchParams(location.search).get("src") || "link").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,20);
+window.__ENDPOINT__ = "https://script.google.com/macros/s/AKfycbyz3-EFvDN2f7b3iBH4VcoHcgf_XeOuv_VFU_Iv0DJwYxOcjMhSd_uwnwgmRnSrNyLa/exec";</script>
 <script>
 (function(){
   var LABELS = ["", "Sangat tidak puas", "Tidak puas", "Cukup", "Puas", "Sangat puas"];
@@ -182,11 +184,13 @@ body.sent .thanks{display:block}
       sending=false; go.disabled=false; go.textContent="Kirim penilaian";
       hint.className="hint err"; hint.textContent="Gagal mengirim. Periksa koneksi lalu coba lagi.";
     }
-    if (window.google && google.script && google.script.run){
-      google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitSurvey(payload);
-    } else {
-      setTimeout(ok, 300); // preview outside Apps Script: nothing is saved
-    }
+    // Simple POST (text/plain) so the browser sends it without a preflight; Apps Script doPost saves it.
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+    fetch(window.__ENDPOINT__, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+                                 body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function(){ clearTimeout(timer); ok(); })
+      .catch(function(){ clearTimeout(timer); fail(); });
   });
   update();
 })();
