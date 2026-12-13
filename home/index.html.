@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Jasmine Homepage</title>
+<meta name="claude:search" content="A members' homepage for a clinic project. A visitor types their email, and if it is on the member list the page opens a directory of the project's dashboards, grouped by revenue, patients, pharmacy, marketing and learning, each with a short description and a link. Green and white, like a clinic signboard; a portal or start page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1713);--ink:light-dark(#18261f,#e6eee9);--mut:light-dark(#5a6a61,#9db0a5);
+--leaf:light-dark(#24553f,#1c3b2d);--leafink:#f3f8f4;--soft:light-dark(#e3eee7,#16211b);--line:light-dark(#dce4de,#2a3a31);
+--gold:light-dark(#8e6b1f,#e2c27a);--goldsoft:light-dark(#f4ecd9,#2b2416);--warn:light-dark(#9a4b2a,#f0a988)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(28px,4vw,38px)}
+button,input{font:inherit}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:light-dark(#fff,#1a1408);font-weight:600;cursor:pointer}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:transparent;color:inherit !important;border:1px solid currentColor}
+
+/* gate */
+#gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--leaf);color:var(--leafink)}
+#gate .l{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+#gate p{margin:0;max-width:34em;color:#d5e6db}
+#gate form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+#gate input{flex:1 1 240px;min-height:48px;border-radius:999px;border:0;padding:0 20px;font-size:16px;background:#fff;color:#18261f}
+#msg{min-height:1.5em;font-size:15px;color:#ffd9c8}
+#gate .r{position:relative;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+#gate .r svg{width:min(80%,460px);height:auto}
+.fine{font-size:13px;color:#b9d2c3 !important}
+@media(max-width:760px){#gate{grid-template-columns:1fr}#gate .r{order:-1;min-height:34vh}#gate .r svg{width:min(60%,260px)}}
+
+/* home */
+#home{display:none}
+header.top{background:var(--leaf);color:var(--leafink)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-top:40px;padding-bottom:28px}
+header.top p{margin:8px 0 0;color:#d5e6db;max-width:44em}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.links a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--mut)}
+nav.links a:hover{background:var(--soft);color:var(--ink)}
+.care{background:var(--goldsoft)}
+.care .wrap{padding-top:14px;padding-bottom:14px;font-size:15px}
+section.g{padding:40px 0 8px}
+section.g .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+section.g .head p{margin:0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:14px;background:var(--soft);text-decoration:none;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card b{font-size:18px;line-height:1.3}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.tag.s{color:var(--warn)}
+.open{font-size:14px;font-weight:600;color:var(--gold)}
+footer{margin-top:48px;border-top:1px solid var(--line)}
+footer .wrap{padding-top:24px;padding-bottom:40px;color:var(--mut);font-size:14px;display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+
+<main id="gate" class="dk">
+  <div class="l">
+    <h1>White Jasmine<br>project homepage</h1>
+    <p>Every dashboard from the clinic's revenue project in one place. Type the email address Emil registered for you.</p>
+    <form id="f" autocomplete="on">
+      <label for="em" style="position:absolute;left:-9999px">Email</label>
+      <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit" id="go">Open</button>
+    </form>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="fine">Internal clinic material. Members only.</p>
+  </div>
+  <div class="r" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <g fill="#ffffff" stroke="#24553f" stroke-width="1.6">
+        <path d="M100 100 C 86 70, 88 38, 100 22 C 112 38, 114 70, 100 100Z"/>
+        <path d="M100 100 C 86 70, 88 38, 100 22 C 112 38, 114 70, 100 100Z" transform="rotate(72 100 100)"/>
+        <path d="M100 100 C 86 70, 88 38, 100 22 C 112 38, 114 70, 100 100Z" transform="rotate(144 100 100)"/>
+        <path d="M100 100 C 86 70, 88 38, 100 22 C 112 38, 114 70, 100 100Z" transform="rotate(216 100 100)"/>
+        <path d="M100 100 C 86 70, 88 38, 100 22 C 112 38, 114 70, 100 100Z" transform="rotate(288 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="7" fill="#8e6b1f"/>
+      <path d="M100 150 C 104 168, 112 182, 124 194" fill="none" stroke="#24553f" stroke-width="3"/>
+      <path d="M112 178 C 128 170, 140 172, 150 180 C 136 188, 122 188, 112 178Z" fill="#2f6b50"/>
+    </svg>
+  </div>
+</main>
+
+<div id="home">
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <h1 id="hi">Welcome</h1>
+        <p>All dashboards of the White Jasmine revenue project, grouped by topic. Each opens on claude.ai in a new tab.</p>
+      </div>
+      <button class="btn ghost" id="out" type="button">Sign out</button>
+    </div>
+  </header>
+  <nav class="links" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+  <div class="care"><div class="wrap">These pages contain patient details and the clinic's finances. Please don't forward links or screenshots outside the clinic.</div></div>
+  <div class="wrap" id="groups"></div>
+  <footer><div class="wrap">
+    <div id="upd"></div>
+    <div>Pages marked Live data read the clinic's sheets as they open, so some parts may be empty or show the last saved figures when you view them.</div>
+    <div>Need access to a page, or want someone added? Ask Emil.</div>
+  </div></footer>
+</div>
+
+<script>
+{
+const VAULT = {"it":200000,"m":{"df07a5011ed048b63e77baa99faccc18744ed642dc888f62e04914064502f9ec":{"s":"3xHp7nUp+FcjDwBth1PYhQ==","iv":"I+C3DRdLrVlmEgzx","c":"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"}}};
+const enc = new TextEncoder();
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = e => e.trim().toLowerCase();
+const KEY = 'wj-home-email';
+
+async function unlock(email){
+  const e = norm(email);
+  const id = hex(await crypto.subtle.digest('SHA-256', enc.encode('wj-home|' + e)));
+  const box = VAULT.m[id];
+  if(!box) return null;
+  const base = await crypto.subtle.importKey('raw', enc.encode(e), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:unb64(box.s), iterations:VAULT.it, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(box.iv)}, key, unb64(box.c));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+const SENS = ['Patient names','Patient level','Financial'];
+function render(d){
+  $('hi').textContent = d.name ? 'Welcome, ' + d.name : 'Welcome';
+  $('nav').innerHTML = d.groups.map(g => `<a href="#${esc(g.id)}">${esc(g.title)}</a>`).join('');
+  $('groups').innerHTML = d.groups.map(g => `
+    <section class="g" id="${esc(g.id)}">
+      <div class="head"><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p></div>
+      <div class="grid">${g.items.map(i => `
+        <a class="card" href="${esc(i.u)}" target="_blank" rel="noopener">
+          <b>${esc(i.t)}</b>
+          <p>${esc(i.d)}</p>
+          <div class="tags">${i.tags.map(t => `<span class="tag${SENS.includes(t)?' s':''}">${esc(t)}</span>`).join('')}</div>
+          <span class="open">Open page ↗</span>
+        </a>`).join('')}</div>
+    </section>`).join('');
+  $('upd').textContent = 'Directory updated ' + d.updated + '.';
+  $('gate').style.display = 'none';
+  $('home').style.display = 'block';
+  const h = location.hash.slice(1);
+  if(h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
+}
+
+async function tryEmail(email, quiet){
+  $('msg').textContent = quiet ? '' : 'Checking…';
+  try{
+    const d = await unlock(email);
+    if(!d){ if(!quiet) $('msg').textContent = "This email isn't on the member list. Check the spelling, or ask Emil to add you."; return false; }
+    try{ localStorage.setItem(KEY, norm(email)); }catch(_){}
+    render(d); return true;
+  }catch(err){
+    if(!quiet) $('msg').textContent = 'Something went wrong opening the list. Please try again.';
+    return false;
+  }
+}
+
+$('f').addEventListener('submit', ev => { ev.preventDefault(); tryEmail($('em').value, false); });
+$('out').addEventListener('click', () => {
+  try{ localStorage.removeItem(KEY); }catch(_){}
+  $('groups').innerHTML = ''; $('nav').innerHTML = '';
+  $('home').style.display = 'none'; $('gate').style.display = '';
+  $('em').value = ''; $('msg').textContent = '';
+});
+
+let saved = null;
+try{ saved = localStorage.getItem(KEY); }catch(_){}
+if(saved) tryEmail(saved, true);
+}
+</script>
+</body>
+</html>
